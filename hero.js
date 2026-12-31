@@ -11,9 +11,9 @@ const hero = $('home'), canvas = $('stage'), bytes = s => Uint8Array.from(atob(s
 const gl = new T.WebGLRenderer({ canvas, alpha: true, antialias: true });
 gl.setPixelRatio(Math.min(devicePixelRatio || 1, 1.75));
 const scene = new T.Scene(), cam = new T.PerspectiveCamera(24, 1, .1, 60);
-scene.add(new T.HemisphereLight(0xffffff, 0xff7a9c, 2.6));
+scene.add(new T.HemisphereLight(0xfff2ea, 0xb0401c, 2.5));
 const lamp = (c, i, x, y, z) => { const l = new T.DirectionalLight(c, i); l.position.set(x, y, z); scene.add(l); };
-lamp(0xfff4e0, 2.6, 2.5, 4, 4); lamp(0xffd0dc, 2.2, -4, 2, -3);
+lamp(0xfff0dc, 2.6, 2.5, 4, 4); lamp(0xff9adf, 5, -4, 2.5, -3); lamp(0xff7a30, 4, 4, 2, -3);
 
 /* ---------- Dancer ---------- */
 const gltf = await new GLTFLoader().parseAsync(bytes(model).buffer, '');
@@ -56,10 +56,10 @@ mixer.addEventListener('finished', () => to(act[dance], .4));
 
 /* ---------- Floor: soft shadow, and a ring wherever a foot lands ---------- */
 const dot = document.createElement('canvas'); dot.width = dot.height = 128;
-{ const c = dot.getContext('2d'), g = c.createRadialGradient(64, 64, 4, 64, 64, 64); g.addColorStop(0, 'rgba(90,5,40,.6)'); g.addColorStop(1, 'rgba(90,5,40,0)'); c.fillStyle = g; c.fillRect(0, 0, 128, 128); }
+{ const c = dot.getContext('2d'), g = c.createRadialGradient(64, 64, 4, 64, 64, 64); g.addColorStop(0, 'rgba(0,0,0,.62)'); g.addColorStop(1, 'rgba(0,0,0,0)'); c.fillStyle = g; c.fillRect(0, 0, 128, 128); }
 const flat = (geo, mat) => { const m = new T.Mesh(geo, mat); m.rotation.x = -Math.PI / 2; scene.add(m); return m; };
 const shade = flat(new T.PlaneGeometry(1.7, 1.3), new T.MeshBasicMaterial({ map: new T.CanvasTexture(dot), transparent: true, depthWrite: false }));
-const rings = Array.from({ length: 10 }, () => { const m = flat(new T.RingGeometry(.93, 1, 48), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthWrite: false })); m.userData = { t: 9, s: 1 }; return m; });
+const rings = Array.from({ length: 10 }, () => { const m = flat(new T.RingGeometry(.93, 1, 48), new T.MeshBasicMaterial({ color: 0xf79be0, transparent: true, opacity: 0, depthWrite: false })); m.userData = { t: 9, s: 1 }; return m; });
 let nextRing = 0;
 function ring(x, z, s) { const r = rings[nextRing++ % rings.length]; r.position.set(x, .004, z); r.userData = { t: 0, s }; }
 const step = { LeftToeBase: false, RightToeBase: false }, at = new T.Vector3();
@@ -70,7 +70,7 @@ const geo = new T.BufferGeometry(), pos = new Float32Array(N * 6), idx = [];
 geo.setAttribute('position', new T.BufferAttribute(pos, 3));
 for (let i = 0; i < N - 1; i++) idx.push(i * 2, i * 2 + 1, i * 2 + 2, i * 2 + 1, i * 2 + 3, i * 2 + 2);
 geo.setIndex(idx);
-const silk = new T.Mesh(geo, new T.MeshStandardMaterial({ color: 0xf3ee62, emissive: 0x6b5a00, side: T.DoubleSide, roughness: .55 })); silk.frustumCulled = false; scene.add(silk);
+const silk = new T.Mesh(geo, new T.MeshStandardMaterial({ color: 0xf79be0, emissive: 0x5a1748, side: T.DoubleSide, roughness: .55 })); silk.frustumCulled = false; scene.add(silk);
 const wind = new T.Vector3(), d = new T.Vector3(), side = new T.Vector3();
 function ribbon(t) {
   bone.RightHandMiddle1.getWorldPosition(rope[0].p);

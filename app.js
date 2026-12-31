@@ -4,25 +4,28 @@ const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- Content: replace with the studio's own ---------- */
 const CLASSES = [
-  { id: 'wake', name: 'Wake and Shake', img: 'wake', pos: '50% 50%', lvl: 1, min: 60, c: '#f59b1c', text: 'An easy morning sweat. Simple steps on repeat, loud music, and you are awake before the second song.' },
-  { id: 'belly', name: 'Belly Dance', img: 'belly', pos: '48% 50%', lvl: 1, min: 60, c: '#8a3ffc', text: 'Hip drops, figure eights and shimmies, broken down slowly so you can feel each muscle do its job.' },
-  { id: 'bachata', name: 'Bachata Lady Styling', img: 'bachata', pos: '50% 40%', lvl: 2, min: 75, c: '#0a8f8f', text: 'Arms, turns and body waves that make your bachata yours. No partner needed.' },
-  { id: 'heels', name: 'Heels and Chair', img: 'heels', pos: '50% 40%', lvl: 2, min: 75, c: '#e0261b', text: 'Walks, lines and a chair to play with. Bring heels you can bend your knees in.' },
-  { id: 'floor', name: 'Floorwork', img: 'floor', pos: '52% 60%', lvl: 3, min: 75, c: '#2563eb', text: 'Rolls, slides and controlled drops. Knee pads on, then learn how to fall and make it look planned.' },
-  { id: 'legs', name: 'Leg Fundamentals', img: 'legs', pos: '60% 40%', lvl: 1, min: 60, c: '#c2338f', text: 'Strength, balance and stretch for longer lines. The class that makes every other class easier.' },
-  { id: 'popup', name: 'Pop-up class', img: 'popup', pos: '50% 50%', lvl: 1, min: 90, c: '#6b4a1f', text: 'One-time workshops with a guest teacher and a full routine. New theme each time.' }
+  { id: 'wake', name: 'Wake & Shake', img: 'wake', pos: '50% 50%', lvl: 1, min: 60, c: '#e07a1f', text: 'A toning class that strengthens and sculpts. Simple moves, loud music, and muscles you forgot you had.' },
+  { id: 'belly', name: 'Belly Dance', img: 'belly', pos: '48% 50%', lvl: 1, min: 60, c: '#8a2f6b', text: 'Hip drops, figure eights and shimmies, broken down slowly until they feel like yours.' },
+  { id: 'bachata', name: 'Bachata Lady Styling', img: 'bachata', pos: '50% 40%', lvl: 2, min: 75, c: '#b5543a', text: 'Arms, turns and body waves that make your bachata yours. No partner needed.' },
+  { id: 'heels', name: 'Heels & Chair', img: 'heels', pos: '50% 40%', lvl: 2, min: 90, c: '#e02430', text: 'Walks, lines and a chair to play with. Bring heels you can bend your knees in.' },
+  { id: 'floor', name: 'Floorwork', img: 'floor', pos: '52% 60%', lvl: 3, min: 60, c: '#5a4fcf', text: 'Rolls, slides and controlled drops. Knee pads on, then learn how to fall and make it look planned.' },
+  { id: 'legs', name: 'Leg Fundamentals', img: 'legs', pos: '60% 40%', lvl: 1, min: 60, c: '#d65db1', text: 'Strength, balance and stretch for longer lines. The class that makes every other class easier.' },
+  { id: 'popup', name: 'Pop-up class', img: 'popup', pos: '50% 50%', lvl: 1, min: 90, c: '#8a7a5c', text: 'One-time workshops with a new theme each time, from beginner hip-hop and dancehall to a basic femme class.' }
 ];
 const LEVEL = ['', 'Open to all', 'Some experience', 'Challenging'];
-/* weekday (0 = Sunday): [class id, 24h time] */
-const WEEK = {
-  0: [['wake', '10:00'], ['heels', '16:00']], 1: [['belly', '19:00']], 2: [['legs', '18:30'], ['floor', '20:00']],
-  3: [['bachata', '19:00']], 4: [['heels', '19:00']], 5: [['bachata', '20:00']], 6: [['wake', '09:00'], ['belly', '10:30']]
+/* Two Sundays a month. Key: which Sunday; value: [class id, 24h time] */
+const SUNDAYS = {
+  2: [['wake', '15:00'], ['floor', '16:00'], ['heels', '17:00']],
+  4: [['legs', '15:00'], ['belly', '16:00'], ['bachata', '17:00']]
 };
+const POPUP = ['popup', '15:00']; /* third Saturday */
 const FOUNDERS = [
-  { name: 'Prince Rovee Villanueva', role: 'Founder, sample name', b: '#f2406f', f: '#2b0a20', d: 'M20 180C60 20 120 200 150 90S190 10 190 10' },
-  { name: 'Second founder', role: 'Name and photo to follow', b: '#2b0a20', f: '#f3ee62', d: 'M10 40C140 0 200 90 110 110S60 190 190 180' },
-  { name: 'Third founder', role: 'Name and photo to follow', b: '#f3ee62', f: '#2b0a20', d: 'M190 20C40 30 30 110 110 100S190 170 60 190' }
+  { name: 'Prince Rovee Villanueva', role: 'Founder, sample name', b: '#c8141f', f: '#f3f0e8', d: 'M20 180C60 20 120 200 150 90S190 10 190 10' },
+  { name: 'Second founder', role: 'Name and photo to follow', b: '#17130f', f: '#f79be0', d: 'M10 40C140 0 200 90 110 110S60 190 190 180' },
+  { name: 'Third founder', role: 'Name and photo to follow', b: '#f79be0', f: '#17130f', d: 'M190 20C40 30 30 110 110 100S190 170 60 190' }
 ];
+/* The ampersand gets the poster treatment */
+const amp = n => n.replace('&', '<i class="amp">&amp;</i>');
 const by = Object.fromEntries(CLASSES.map(c => [c.id, c]));
 
 /* ---------- Dates ---------- */
@@ -32,15 +35,14 @@ const time = t => { const [h, m] = t.split(':').map(Number); return `${h % 12 ||
 const long = d => d.toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
 const short = d => d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
 function sessions(d) {
-  const list = [...(WEEK[d.getDay()] || [])];
-  if (d.getDay() === 6 && d.getDate() > 7 && d.getDate() < 15) list.push(['popup', '14:00']);
+  const nth = Math.ceil(d.getDate() / 7), list = d.getDay() === 0 ? SUNDAYS[nth] || [] : d.getDay() === 6 && nth === 3 ? [POPUP] : [];
   return list.map(([id, t], i) => {
     const [h, m] = t.split(':').map(Number), at = new Date(d.getFullYear(), d.getMonth(), d.getDate(), h, m);
     return { id, t, at, key: `${key(d)} ${t}`, left: (d.getDate() * 5 + i * 3) % 11 };
   }).filter(s => s.at > now);
 }
 const upcoming = [];
-for (let i = 0; i < 75; i++) upcoming.push(...sessions(new Date(now.getFullYear(), now.getMonth(), now.getDate() + i)));
+for (let i = 0; i < 100; i++) upcoming.push(...sessions(new Date(now.getFullYear(), now.getMonth(), now.getDate() + i)));
 const first = upcoming.find(s => s.left);
 
 /* ---------- Header ---------- */
@@ -57,34 +59,31 @@ const spy = new IntersectionObserver(es => es.forEach(e => {
 document.querySelectorAll('main section').forEach(s => spy.observe(s));
 
 $('next').innerHTML = `Next class<b>${by[first.id].name}</b>${short(first.at)}, ${time(first.t)}`;
-$('mq').innerHTML = Array(4).fill(CLASSES.map(c => `<span>${c.name}</span>`).join('')).join('');
+$('mq').innerHTML = Array(4).fill(CLASSES.map(c => `<span>${c.name}<i class="star"></i></span>`).join('')).join('');
 
-/* ---------- Letters that dance: width moves to whichever letter is near the pointer ---------- */
-const mouse = { x: -9999, y: -9999, t: 0 };
+/* ---------- Letters that dance: they stretch up toward the pointer, or ripple on their own ---------- */
+const mouse = { x: -9999, y: -9999, t: -9999 };
 addEventListener('pointermove', e => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.t = performance.now(); }, { passive: true });
 const words = [...document.querySelectorAll('.dance')].map(el => {
   el.innerHTML = [...el.textContent].map(ch => `<b>${ch === ' ' ? '&nbsp;' : ch}</b>`).join('');
-  return { el, b: [...el.children], w: [...el.children].map(() => 100), seen: false };
+  return { el, b: [...el.children], s: [...el.children].map(() => 0), seen: false };
 });
 const seeing = new IntersectionObserver(es => es.forEach(e => { const w = words.find(w => w.el === e.target); if (w) w.seen = e.isIntersecting; }));
 words.forEach(w => seeing.observe(w.el));
 function letters(now) {
+  const live = now - mouse.t < 2500;
   for (const o of words) {
     if (!o.seen) continue;
-    const r = o.b.map(b => b.getBoundingClientRect()), live = now - mouse.t < 2500;
-    const pull = r.map((q, i) => {
-      if (live) return 0.62 + 1.5 * Math.exp(-(((q.left + q.width / 2 - mouse.x) / (q.height * .8)) ** 2) - (((q.top + q.height / 2 - mouse.y) / (q.height * 1.3)) ** 2));
-      return 1 + .42 * Math.sin(now / 900 - i * .75);
-    });
-    const avg = pull.reduce((a, b) => a + b, 0) / pull.length;
+    const r = o.el.getBoundingClientRect(), mid = r.top + r.height / 2;
     o.b.forEach((b, i) => {
-      const goal = Math.max(52, Math.min(150, 96 * pull[i] / avg));
-      o.w[i] += (goal - o.w[i]) * .1;
-      b.style.fontVariationSettings = `"wdth" ${o.w[i].toFixed(1)}`;
+      const x = r.left + b.offsetLeft - o.el.offsetLeft + b.offsetWidth / 2;
+      const goal = live ? Math.exp(-(((x - mouse.x) / (r.height * .7)) ** 2) - (((mid - mouse.y) / r.height) ** 2)) : .22 * Math.max(0, Math.sin(now / 700 - i * .55 - r.top / 260));
+      o.s[i] += (goal - o.s[i]) * .12;
+      const k = o.s[i];
+      b.style.transform = `translateY(${(-k * 3).toFixed(2)}%) scaleY(${(1 + k * .3).toFixed(3)}) skewX(${(-k * 9).toFixed(2)}deg)`;
     });
   }
 }
-
 if (!calm) requestAnimationFrame(function loop(t) { letters(t); requestAnimationFrame(loop); });
 /* 3D dancer. Without WebGL the still picture stays and her buttons go away */
 import('./hero.js').catch(() => { $('moves').style.visibility = 'hidden'; });
@@ -92,7 +91,7 @@ import('./hero.js').catch(() => { $('moves').style.visibility = 'hidden'; });
 /* ---------- Classes ---------- */
 const level = n => `<span class="lvl">${[1, 2, 3].map(i => `<i class="${i <= n ? 'f' : ''}"></i>`).join('')}${LEVEL[n]}</span>`;
 const fan = $('fan');
-fan.innerHTML = CLASSES.map(c => `<article class="card"><img src="img/${c.img}.webp" alt="" loading="lazy" style="object-position:${c.pos}"><button aria-label="Open ${c.name}"><span>${c.name}</span></button><div class="info"><h3>${c.name}</h3><p>${c.text}</p><p class="lv">${level(c.lvl)}<span>${c.min} minutes</span><a class="btn" href="#book" data-class="${c.id}">Book</a></p></div></article>`).join('');
+fan.innerHTML = CLASSES.map(c => `<article class="card"><img src="img/${c.img}.webp" alt="" loading="lazy" style="object-position:${c.pos}"><button aria-label="Open ${c.name}"><span>${c.name}</span></button><div class="info"><h3>${amp(c.name)}</h3><p>${c.text}</p><p class="lv">${level(c.lvl)}<span>${c.min} minutes</span><a class="btn" href="#book" data-class="${c.id}">Book</a></p></div></article>`).join('');
 const cards = [...fan.children]; let open = 0;
 function show(i) {
   open = (i + cards.length) % cards.length;
@@ -112,7 +111,8 @@ const ROUTINES = {
   'Grapevine': { start: [[-108, 0], [-64, 0]], s: [['R', 0, 0, 'Right foot steps out'], ['L', 42, 34, 'Left foot crosses behind'], ['R', 108, 0, 'Right foot steps out'], ['L', 64, 0, 'Tap left and clap', 1], ['L', 0, 0, 'Left foot steps out'], ['R', -42, 34, 'Right foot crosses behind'], ['L', -108, 0, 'Left foot steps out'], ['R', -64, 0, 'Tap right and clap', 1]] },
   'Heels walk': { start: [[-14, 74], [14, 74]], s: [['L', 0, 34, 'Left foot, toe first'], ['R', 0, -8, 'Right foot on the same line'], ['L', 0, -50, 'Left foot, long leg'], ['R', 24, -56, 'Tap right and pose', 1], ['R', 0, 0, 'Right foot back'], ['L', 0, 42, 'Left foot back'], ['R', 14, 74, 'Right foot back'], ['L', -14, 74, 'Feet together', 1]] }
 };
-const sole = '<path d="M-3-31C8-33 13-23 12-11 11-2 8 3 8 10H-7C-8 2-13-5-13-15-13-25-10-30-3-31Z"/><path d="M-7 16H8C10 28 6 33 0 33S-9 27-7 16Z"/>';
+/* the print a pointed heel leaves: toe and heel tip */
+const sole = '<path d="M1-34C8-27 12-17 11-7 10 1 6 7 1 10-6 8-12 1-12-9-12-19-6-28 1-34Z"/><path d="M-4 25C-4 21 5 21 5 25V31C5 35-4 35-4 31Z"/>';
 const feet = $('feet');
 feet.innerHTML = `<g stroke="#fff" stroke-opacity=".07">${[-130, -65, 0, 65, 130].map(x => `<path d="M${x}-130V130"/>`).join('')}</g><g class="trail" id="trail"></g><g class="foot" id="fL">${sole}<text y="50">Left</text></g><g class="foot" id="fR"><g transform="scale(-1 1)">${sole}</g><text y="50">Right</text></g>`;
 let routine = 'Bachata basic', count = -1, timer = 0, sound = false, ac;
@@ -166,7 +166,7 @@ function drawMonth() {
 function drawDay() {
   const s = sessions(chosen).filter(pass);
   $('dn').textContent = long(chosen);
-  $('slots').innerHTML = s.map((x, i) => `<li class="slot" style="--i:${i}"><b>${by[x.id].name}</b><small>${time(x.t)}, ${by[x.id].min} min<br>${x.left ? `${x.left} ${x.left === 1 ? 'spot' : 'spots'} left` : 'No spots left'}</small><button class="btn dark" data-s="${x.key}" data-c="${x.id}" ${x.left ? '' : 'disabled'}>${x.left ? 'Book' : 'Full'}</button></li>`).join('');
+  $('slots').innerHTML = s.map((x, i) => `<li class="slot" style="--i:${i}"><b>${amp(by[x.id].name)}</b><small>${time(x.t)}, ${by[x.id].min} min<br>${x.left ? `${x.left} ${x.left === 1 ? 'spot' : 'spots'} left` : 'No spots left'}</small><button class="btn dark" data-s="${x.key}" data-c="${x.id}" ${x.left ? '' : 'disabled'}>${x.left ? 'Book' : 'Full'}</button></li>`).join('');
 }
 function firstIn() {
   for (let d = 1, n = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate(); d <= n; d++) { const day = new Date(view.getFullYear(), view.getMonth(), d); if (sessions(day).some(pass)) { chosen = day; return; } }
