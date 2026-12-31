@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your logo dance studio</title>
+<meta name="claude:search" content="Dance studio website demo with a placeholder logo. Browse seven class styles, play an animated eight-count footwork floor, filter a monthly class calendar, and fill in a booking ticket or a private class inquiry. The opening screen has a 3D dancer to turn, spin and switch between samba, bachata and belly dance. Rose, aubergine and lemon with stretching poster letters.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Dance classes for every level. Sample website.">
+<meta name="theme-color" content="#2b0a20">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.min.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<a class="skip" href="#classes">Skip to classes</a>
+<header id="bar">
+  <a class="logo" href="#home" aria-label="Your logo, home">your logo</a>
+  <nav id="nav" aria-label="Main"><a href="#classes">Classes</a><a href="#steps">Try a step</a><a href="#schedule">Schedule</a><a href="#private">Private</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="#book">Book a class</a>
+  <button id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <h1 aria-label="Let it move you"><span class="dance" aria-hidden="true">Let it</span><span class="dance" aria-hidden="true">move</span><span class="dance" aria-hidden="true">you</span></h1>
+  <img class="still" src="img/still.webp" alt="A dancer in yellow pants and headphones, mid-step" fetchpriority="high">
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="moves" id="moves"><div class="seg" role="group" aria-label="Choose her dance"><button data-m="samba" aria-pressed="true">Samba</button><button data-m="bachata" aria-pressed="false">Bachata</button><button data-m="belly" aria-pressed="false">Belly dance</button><button id="spin">Spin</button></div><p>Drag to turn her, tap her to spin</p></div>
+  <div class="intro">
+    <p>Belly dance, bachata, heels, floorwork and more, in small classes for every level.</p>
+    <p class="row"><a class="btn dark" href="#book">Book a class</a><a class="link" href="#schedule">See the schedule</a></p>
+  </div>
+  <a class="next" href="#schedule" id="next"></a>
+</section>
+
+<div class="mq" aria-hidden="true"><p id="mq"></p></div>
+
+<section class="classes" id="classes">
+  <div class="head"><h2>Pick your class</h2><p>Seven ways to move. Open one to see what it feels like and who it is for.</p></div>
+  <div class="fan" id="fan" tabindex="0" aria-label="Classes"></div>
+  <div class="fanctl"><button id="fp" aria-label="Previous class"><svg viewBox="0 0 20 20"><path d="M17 10H4M9 4l-6 6 6 6"/></svg></button><button id="fn" aria-label="Next class"><svg viewBox="0 0 20 20"><path d="M3 10h13M11 4l6 6-6 6"/></svg></button></div>
+</section>
+
+<section class="steps" id="steps">
+  <div class="tx">
+    <h2>Try an eight count</h2>
+    <p>Press play and follow the feet. The filled foot is the one that moves.</p>
+    <div class="seg" id="routines" role="group" aria-label="Routine"></div>
+    <p class="say" id="say" aria-live="off"></p>
+    <div class="play"><button class="btn dark" id="go">Play</button><label class="tempo" for="bpm">Tempo <output id="bpmo">100</output><input id="bpm" type="range" min="60" max="150" value="100"></label><button class="link" id="snd" aria-pressed="false">Sound off</button></div>
+  </div>
+  <div class="floor">
+    <svg id="feet" viewBox="-200 -130 400 260" role="img" aria-label="Dance floor seen from above, with a left and a right foot"></svg>
+    <div class="counts" id="counts" role="group" aria-label="Counts"></div>
+  </div>
+</section>
+
+<section class="sched" id="schedule">
+  <div class="head"><h2>Class schedule</h2><div class="seg" id="filters" role="group" aria-label="Filter by class"></div></div>
+  <div class="cal">
+    <div class="month">
+      <div class="mh"><button id="mp" aria-label="Previous month"><svg viewBox="0 0 20 20"><path d="M12 4l-6 6 6 6"/></svg></button><h3 id="mn" aria-live="polite"></h3><button id="mx" aria-label="Next month"><svg viewBox="0 0 20 20"><path d="M8 4l6 6-6 6"/></svg></button></div>
+      <div class="dow" aria-hidden="true"><span>Sun</span><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span></div>
+      <div class="days" id="days"></div>
+    </div>
+    <aside class="day" aria-live="polite"><h3 id="dn"></h3><ul id="slots"></ul><p class="note">Sample schedule. The studio’s real times go here.</p></aside>
+  </div>
+</section>
+
+<section class="book" id="book">
+  <form id="bform">
+    <h2>Save your spot</h2>
+    <label for="bname">Name<input id="bname" autocomplete="name" required></label>
+    <label for="bcontact">Mobile number or email<input id="bcontact" required></label>
+    <label for="bclass">Class<select id="bclass"></select></label>
+    <label for="bdate">Date and time<select id="bdate"></select></label>
+    <button class="btn dark">Reserve my spot</button>
+    <p class="ok" id="bok" role="status"></p>
+  </form>
+  <div class="tk" id="tk"><div class="stub"><img id="tpic" src="img/wake.webp" alt=""><b class="stamp">Sample</b></div><div class="tb"><p class="logo">your logo</p><h3 id="tc"></h3><dl><div><dt>Dancer</dt><dd id="tn"></dd></div><div><dt>Date</dt><dd id="td"></dd></div><div><dt>Time</dt><dd id="tt"></dd></div><div><dt>Level</dt><dd id="tl"></dd></div></dl><i class="bars" aria-hidden="true"></i></div></div>
+</section>
+
+<section class="priv" id="private">
+  <img src="img/solo.webp" alt="A solo dancer on a dark stage" loading="lazy">
+  <div class="ptx"><h2>The whole floor to yourself</h2><p>One on one, a bridal party, a birthday or a team day. Tell us the occasion and we will plan the class around it.</p></div>
+  <form id="pform">
+    <label for="pname">Name<input id="pname" autocomplete="name" required></label>
+    <label for="pcontact">Mobile number or email<input id="pcontact" required></label>
+    <label for="ptype">Occasion<select id="ptype"><option>One on one</option><option>Bridal party</option><option>Birthday</option><option>Team or company</option><option>Something else</option></select></label>
+    <label for="psize">How many dancers<input id="psize" type="number" inputmode="numeric" min="1" max="30" value="1"></label>
+    <label for="pmsg" class="wide">What do you have in mind?<textarea id="pmsg" rows="3"></textarea></label>
+    <button class="btn">Send inquiry</button><p class="ok" id="pok" role="status"></p>
+  </form>
+</section>
+
+<section class="about" id="about">
+  <figure><img src="img/studio.webp" alt="Dancers warming up together in a bright studio" loading="lazy"></figure>
+  <div class="atx"><h2>Three friends and a mirror wall</h2><p>The studio opened in December 2023 with a simple idea: a room where anyone can walk in, learn something new and leave feeling good in their own body. This sample story makes room for the real one.</p></div>
+  <ul class="who" id="who"></ul>
+</section>
+
+<section class="contact" id="contact">
+  <div class="cx"><h2>Come dance with us</h2>
+    <dl><div><dt>Studio</dt><dd>12 Sampaguita Street, Quezon City</dd></div><div><dt>Call or text</dt><dd><a href="tel:+639175550142">0917 555 0142</a></dd></div><div><dt>Email</dt><dd><a href="mailto:hello@yourlogo.example">hello@yourlogo.example</a></dd></div><div><dt>Facebook and Instagram</dt><dd>@yourlogo</dd></div></dl></div>
+  <div class="map"><svg viewBox="0 0 60 80" aria-hidden="true"><path d="M30 2C14 2 3 14 3 29c0 20 27 49 27 49s27-29 27-49C57 14 46 2 30 2Z" fill="#f2406f"/><circle cx="30" cy="29" r="11" fill="#fff"/></svg><p>The studio’s Google map goes here</p></div>
+</section>
+</main>
+<footer>
+  <p class="big dance" aria-hidden="true">your logo</p>
+  <div class="end"><p>Sample website. Names, schedule, contact details and Unsplash photos are placeholders. 3D dancer and samba motion: Mixamo, from the three.js examples.</p><p>Demo made by <a href="https://bexora.app">Bexora</a></p></div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
